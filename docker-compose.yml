@@ -1,0 +1,15 @@
+services:
+  mongodb:
+    image: mongo:7
+
+  api:
+    build: ./api
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+
+  device:
+    build: ./device
+    depends_on:
+      - api
